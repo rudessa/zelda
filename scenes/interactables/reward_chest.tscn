@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/interactables/chest.tscn" id="chest"]
+[ext_resource type="Script" path="res://scripts/interactables/reward_chest.gd" id="script"]
+
+[node name="RewardChest" instance=ExtResource("chest")]
+script = ExtResource("script")
+
+[node name="RewardAnchor" type="Marker2D" parent="." index="4"]
+position = Vector2(0, -13)

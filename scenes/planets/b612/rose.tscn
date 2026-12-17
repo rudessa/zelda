@@ -1,0 +1,71 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/planets/b612/art/objects.png" id="art"]
+[ext_resource type="Script" path="res://scripts/planets/b612/rose.gd" id="script"]
+
+[ext_resource type="Script" path="res://scripts/components/hit_points.gd" id="hp"]
+[ext_resource type="PackedScene" path="res://scenes/ui/health_meter.tscn" id="meter"]
+[ext_resource type="Texture2D" path="res://assets/planets/b612/art/cloche.png" id="cloche"]
+
+[ext_resource type="Texture2D" path="res://assets/planets/b612/art/rose_ashes.png" id="ash"]
+
+[sub_resource type="AtlasTexture" id="Rose"]
+atlas = ExtResource("art")
+region = Rect2(144, 0, 36, 34)
+
+[sub_resource type="CircleShape2D" id="Reach"]
+radius = 19.0
+
+[sub_resource type="CircleShape2D" id="Footprint"]
+radius = 7.0
+
+[node name="Rose" type="Area2D"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("script")
+action = 1
+prompt = "E  Полить розу"
+ash_prompt = "E  Повторить защиту розы"
+covered_prompt = "[ПРОБЕЛ] Снять колбу"
+covered_tool_prompt = "Снять колбу\n[2] Взять колбу"
+cover_prompt = "[ПРОБЕЛ] Накрыть розу"
+covered_message = "Выбери колбу [2] и сними её пробелом."
+
+[node name="Reach" type="CollisionShape2D" parent="."]
+position = Vector2(0, -5)
+shape = SubResource("Reach")
+
+[node name="Bloom" type="Sprite2D" parent="."]
+position = Vector2(0, -9)
+texture = SubResource("Rose")
+
+[node name="Obstacle" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Obstacle"]
+position = Vector2(0, -3)
+shape = SubResource("Footprint")
+
+[node name="Ashes" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -8)
+texture = ExtResource("ash")
+
+[node name="Cloche" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -12)
+texture = ExtResource("cloche")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("hp")
+maximum = 5
+
+[node name="HealthMeter" parent="." instance=ExtResource("meter")]
+visible = false
+offset_top = -38.0
+offset_bottom = -34.0
+modulate = Color(0.84, 1, 0.8, 1)
+
+[connection signal="changed" from="Health" to="HealthMeter" method="show_health"]

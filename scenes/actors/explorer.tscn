@@ -1,0 +1,137 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/actors/prince.png" id="sheet"]
+[ext_resource type="Script" path="res://scripts/actors/explorer.gd" id="actor"]
+[ext_resource type="Script" path="res://scripts/actors/facing_sprite.gd" id="facing"]
+
+[ext_resource type="Script" path="res://scripts/components/hit_points.gd" id="hp"]
+[ext_resource type="PackedScene" path="res://scenes/ui/health_meter.tscn" id="meter"]
+
+[sub_resource type="AtlasTexture" id="Frame0_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 30, 36)
+
+[sub_resource type="AtlasTexture" id="Frame0_1"]
+atlas = ExtResource("sheet")
+region = Rect2(30, 0, 30, 36)
+
+[sub_resource type="AtlasTexture" id="Frame0_2"]
+atlas = ExtResource("sheet")
+region = Rect2(60, 0, 30, 36)
+
+[sub_resource type="AtlasTexture" id="Frame1_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 36, 30, 36)
+
+[sub_resource type="AtlasTexture" id="Frame1_1"]
+atlas = ExtResource("sheet")
+region = Rect2(30, 36, 30, 36)
+
+[sub_resource type="AtlasTexture" id="Frame1_2"]
+atlas = ExtResource("sheet")
+region = Rect2(60, 36, 30, 36)
+
+[sub_resource type="AtlasTexture" id="Frame2_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 72, 30, 36)
+
+[sub_resource type="AtlasTexture" id="Frame2_1"]
+atlas = ExtResource("sheet")
+region = Rect2(30, 72, 30, 36)
+
+[sub_resource type="AtlasTexture" id="Frame2_2"]
+atlas = ExtResource("sheet")
+region = Rect2(60, 72, 30, 36)
+
+[sub_resource type="AtlasTexture" id="Frame3_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 108, 30, 36)
+
+[sub_resource type="AtlasTexture" id="Frame3_1"]
+atlas = ExtResource("sheet")
+region = Rect2(30, 108, 30, 36)
+
+[sub_resource type="AtlasTexture" id="Frame3_2"]
+atlas = ExtResource("sheet")
+region = Rect2(60, 108, 30, 36)
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("Frame0_0")}],
+"loop": true,
+"name": &"idle_down",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Frame0_0")}, {"duration": 1.0, "texture": SubResource("Frame0_1")}, {"duration": 1.0, "texture": SubResource("Frame0_0")}, {"duration": 1.0, "texture": SubResource("Frame0_2")}],
+"loop": true,
+"name": &"walk_down",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Frame1_0")}],
+"loop": true,
+"name": &"idle_up",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Frame1_0")}, {"duration": 1.0, "texture": SubResource("Frame1_1")}, {"duration": 1.0, "texture": SubResource("Frame1_0")}, {"duration": 1.0, "texture": SubResource("Frame1_2")}],
+"loop": true,
+"name": &"walk_up",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Frame2_0")}],
+"loop": true,
+"name": &"idle_left",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Frame2_0")}, {"duration": 1.0, "texture": SubResource("Frame2_1")}, {"duration": 1.0, "texture": SubResource("Frame2_0")}, {"duration": 1.0, "texture": SubResource("Frame2_2")}],
+"loop": true,
+"name": &"walk_left",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Frame3_0")}],
+"loop": true,
+"name": &"idle_right",
+"speed": 8.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Frame3_0")}, {"duration": 1.0, "texture": SubResource("Frame3_1")}, {"duration": 1.0, "texture": SubResource("Frame3_0")}, {"duration": 1.0, "texture": SubResource("Frame3_2")}],
+"loop": true,
+"name": &"walk_right",
+"speed": 8.0
+}]
+
+[sub_resource type="CircleShape2D" id="Footprint"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="ReachShape"]
+radius = 21.0
+
+[node name="Player" type="CharacterBody2D"]
+motion_mode = 1
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("actor")
+walk_speed = 76.0
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("Footprint")
+
+[node name="Visual" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -14)
+sprite_frames = SubResource("Frames")
+animation = &"idle_down"
+script = ExtResource("facing")
+
+[node name="Reach" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 8
+monitorable = false
+
+[node name="Shape" type="CollisionShape2D" parent="Reach"]
+shape = SubResource("ReachShape")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("hp")
+maximum = 5
+
+[node name="HealthMeter" parent="." instance=ExtResource("meter")]
+
+[connection signal="changed" from="Health" to="HealthMeter" method="show_health"]

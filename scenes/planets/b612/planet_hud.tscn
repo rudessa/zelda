@@ -1,0 +1,208 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/planets/b612/planet_hud.gd" id="script"]
+[ext_resource type="Theme" path="res://assets/ui/theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://assets/planets/b612/art/garden.png" id="sheet"]
+
+[ext_resource type="Texture2D" path="res://assets/planets/b612/art/sword.png" id="sword"]
+[ext_resource type="Texture2D" path="res://assets/planets/b612/art/cloche.png" id="cloche"]
+
+[sub_resource type="AtlasTexture" id="CanIcon"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 12.0
+content_margin_bottom = 12.0
+bg_color = Color(0.14, 0.1, 0.2, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.83, 0.59, 0.55, 1)
+
+[sub_resource type="StyleBoxFlat" id="StatusPlate"]
+content_margin_left = 5.0
+content_margin_top = 3.0
+content_margin_right = 5.0
+content_margin_bottom = 3.0
+bg_color = Color(0.13, 0.095, 0.19, 0.88)
+
+[sub_resource type="StyleBoxFlat" id="BarTrack"]
+bg_color = Color(0.32, 0.23, 0.33, 1)
+
+[sub_resource type="StyleBoxFlat" id="BarFill"]
+bg_color = Color(0.91, 0.69, 0.5, 1)
+
+[node name="PlanetHUD" type="CanvasLayer"]
+layer = 2
+script = ExtResource("script")
+progress_format = "УХОД  %d/%d"
+details_format = "РОЗА %d/1   РЯДЫ %d/%d\nВУЛКАНЫ %d/%d   БАОБАБЫ %d/%d\nТЕНИ %d/%d"
+water_format = "1  %d/%d"
+
+[node name="CareBadge" type="PanelContainer" parent="."]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 124.0
+offset_bottom = 26.0
+theme = ExtResource("theme")
+theme_override_styles/panel = SubResource("StatusPlate")
+mouse_filter = 2
+
+[node name="Rows" type="VBoxContainer" parent="CareBadge"]
+layout_mode = 2
+theme_override_constants/separation = 2
+mouse_filter = 2
+
+[node name="Progress" type="Label" parent="CareBadge/Rows"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/normal = null
+text = "УХОД  0/18"
+mouse_filter = 2
+
+[node name="ProgressBar" type="ProgressBar" parent="CareBadge/Rows"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+max_value = 18.0
+show_percentage = false
+theme_override_styles/background = SubResource("BarTrack")
+theme_override_styles/fill = SubResource("BarFill")
+mouse_filter = 2
+
+[node name="OpenTools" type="Button" parent="."]
+offset_left = 326.0
+offset_top = 8.0
+offset_right = 472.0
+offset_bottom = 27.0
+theme = ExtResource("theme")
+text = "ИНСТРУМЕНТЫ [TAB]"
+focus_mode = 0
+
+[node name="HeldTool" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+offset_left = 8.0
+offset_top = 234.0
+offset_right = 73.0
+offset_bottom = 261.0
+theme = ExtResource("theme")
+theme_override_styles/panel = SubResource("StatusPlate")
+mouse_filter = 2
+
+[node name="Contents" type="HBoxContainer" parent="HeldTool"]
+layout_mode = 2
+theme_override_constants/separation = 4
+mouse_filter = 2
+
+[node name="ToolIcon" type="TextureRect" parent="HeldTool/Contents"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(22, 20)
+layout_mode = 2
+texture = SubResource("CanIcon")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="ToolStatus" type="Label" parent="HeldTool/Contents"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = null
+text = "0/4"
+vertical_alignment = 1
+mouse_filter = 2
+
+[node name="ToolMenu" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("theme")
+
+[node name="Shade" type="ColorRect" parent="ToolMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0.06, 0.045, 0.12, 0.65)
+
+[node name="Center" type="CenterContainer" parent="ToolMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Panel" type="PanelContainer" parent="ToolMenu/Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Panel")
+
+[node name="Stack" type="VBoxContainer" parent="ToolMenu/Center/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Title" type="Label" parent="ToolMenu/Center/Panel/Stack"]
+layout_mode = 2
+text = "ИНСТРУМЕНТЫ"
+horizontal_alignment = 1
+theme_override_styles/normal = null
+
+[node name="WateringCan" type="Button" parent="ToolMenu/Center/Panel/Stack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(158, 32)
+layout_mode = 2
+toggle_mode = true
+text = "[1] Лейка"
+icon = SubResource("CanIcon")
+
+[node name="Cloche" type="Button" parent="ToolMenu/Center/Panel/Stack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(158, 24)
+layout_mode = 2
+toggle_mode = true
+text = "[2] Колба для розы"
+icon = ExtResource("cloche")
+expand_icon = true
+
+[node name="Sword" type="Button" parent="ToolMenu/Center/Panel/Stack"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(158, 24)
+layout_mode = 2
+toggle_mode = true
+text = "[3] Меч"
+icon = ExtResource("sword")
+expand_icon = true
+
+[node name="Help" type="Label" parent="ToolMenu/Center/Panel/Stack"]
+layout_mode = 2
+text = "E — лейка. ПРОБЕЛ — меч или колба."
+horizontal_alignment = 1
+theme_override_styles/normal = null
+
+[node name="TaskDetails" type="Label" parent="ToolMenu/Center/Panel/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "РОЗА 0/1   РЯДЫ 0/4\nВУЛКАНЫ 0/3   БАОБАБЫ 0/4\nТЕНИ 0/6"
+horizontal_alignment = 1
+theme_override_styles/normal = null
+
+[node name="CloseTools" type="Button" parent="ToolMenu/Center/Panel/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Вернуться"
+
+[connection signal="pressed" from="OpenTools" to="." method="_toggle_tools"]
+[connection signal="pressed" from="ToolMenu/Center/Panel/Stack/WateringCan" to="." method="_on_can_pressed"]
+[connection signal="pressed" from="ToolMenu/Center/Panel/Stack/CloseTools" to="." method="_toggle_tools"]
+[connection signal="pressed" from="ToolMenu/Center/Panel/Stack/Sword" to="." method="_on_sword_pressed"]
+[connection signal="pressed" from="ToolMenu/Center/Panel/Stack/Cloche" to="." method="_on_cloche_pressed"]

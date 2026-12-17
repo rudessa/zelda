@@ -1,0 +1,75 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/planets/b612/art/ghost.png" id="sheet"]
+[ext_resource type="Script" path="res://scripts/planets/b612/ghost.gd" id="script"]
+
+[ext_resource type="Script" path="res://scripts/components/hit_points.gd" id="hp"]
+[ext_resource type="PackedScene" path="res://scenes/ui/health_meter.tscn" id="meter"]
+
+[sub_resource type="AtlasTexture" id="Frame0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 24, 35)
+
+[sub_resource type="AtlasTexture" id="Frame1"]
+atlas = ExtResource("sheet")
+region = Rect2(24, 0, 24, 35)
+
+[sub_resource type="AtlasTexture" id="Frame2"]
+atlas = ExtResource("sheet")
+region = Rect2(48, 0, 24, 35)
+
+[sub_resource type="SpriteFrames" id="Floating"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("Frame0")}, {"duration": 1.0, "texture": SubResource("Frame1")}, {"duration": 1.0, "texture": SubResource("Frame2")}],
+"loop": true,
+"name": &"float",
+"speed": 6.0
+}]
+
+[sub_resource type="Animation" id="Reset"]
+length = 0.01
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:modulate")
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1,1,1,1)]}
+
+[sub_resource type="Animation" id="Vanish"]
+resource_name = "vanish"
+length = 0.28
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:modulate")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.27), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Color(1,1,1,1), Color(1,1,1,0)]}
+
+[sub_resource type="Animation" id="Hit"]
+resource_name = "hit"
+length = 0.18
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:modulate")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.17), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Color(1.7, 1.3, 1.5, 1), Color(1, 1, 1, 1)]}
+
+[sub_resource type="AnimationLibrary" id="Effects"]
+_data = {&"RESET": SubResource("Reset"), &"vanish": SubResource("Vanish"), &"hit": SubResource("Hit")}
+
+[node name="RoseGhost" type="Node2D"]
+visible = false
+script = ExtResource("script")
+strike_damage = 1
+
+[node name="Spirit" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -14)
+sprite_frames = SubResource("Floating")
+animation = &"float"
+autoplay = "float"
+
+[node name="Fade" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("Effects")}
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("hp")
+maximum = 3
+
+[node name="HealthMeter" parent="." instance=ExtResource("meter")]
+offset_top = -44.0
+offset_bottom = -40.0
+modulate = Color(0.82, 0.74, 1, 1)
+
+[connection signal="changed" from="Health" to="HealthMeter" method="show_health"]

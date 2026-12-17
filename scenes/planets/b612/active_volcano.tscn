@@ -1,0 +1,55 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/planets/b612/art/objects.png" id="art"]
+[ext_resource type="Script" path="res://scripts/planets/b612/care_action.gd" id="script"]
+
+[sub_resource type="AtlasTexture" id="Glowing0"]
+atlas = ExtResource("art")
+region = Rect2(0, 0, 36, 34)
+
+[sub_resource type="AtlasTexture" id="Glowing1"]
+atlas = ExtResource("art")
+region = Rect2(36, 0, 36, 34)
+
+[sub_resource type="AtlasTexture" id="Glowing2"]
+atlas = ExtResource("art")
+region = Rect2(72, 0, 36, 34)
+
+[sub_resource type="CircleShape2D" id="Reach"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="Footprint"]
+radius = 11.0
+
+[sub_resource type="SpriteFrames" id="Embers"]
+animations = [{
+"frames": [{"duration": 1.0, "texture": SubResource("Glowing0")}, {"duration": 1.0, "texture": SubResource("Glowing1")}, {"duration": 1.0, "texture": SubResource("Glowing2")}],
+"loop": true,
+"name": &"glowing",
+"speed": 3.0
+}]
+
+[node name="ActiveVolcano" type="Area2D"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("script")
+action = 3
+prompt = "E  Прочистить вулкан"
+
+[node name="Reach" type="CollisionShape2D" parent="."]
+shape = SubResource("Reach")
+
+[node name="Embers" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -9)
+sprite_frames = SubResource("Embers")
+animation = &"glowing"
+autoplay = "glowing"
+
+[node name="Obstacle" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Obstacle"]
+position = Vector2(0, -6)
+shape = SubResource("Footprint")

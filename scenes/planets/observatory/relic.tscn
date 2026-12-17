@@ -1,0 +1,45 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interactables/sprites.png" id="sheet"]
+[ext_resource type="Script" path="res://scripts/interactables/breakable.gd" id="script"]
+
+[sub_resource type="AtlasTexture" id="Start"]
+atlas = ExtResource("sheet")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="After"]
+atlas = ExtResource("sheet")
+region = Rect2(120, 0, 24, 24)
+
+[sub_resource type="CircleShape2D" id="Reach"]
+radius = 9.0
+
+[sub_resource type="RectangleShape2D" id="Footprint"]
+size = Vector2(12, 10)
+
+[node name="Relic" type="Area2D"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("script")
+prompt = "E  Разбить вазу"
+broken_message = "Ваза разбита"
+
+[node name="Reach" type="CollisionShape2D" parent="."]
+shape = SubResource("Reach")
+
+[node name="Intact" type="Sprite2D" parent="."]
+position = Vector2(0, -7)
+texture = SubResource("Start")
+
+[node name="Debris" type="Sprite2D" parent="."]
+position = Vector2(0, -7)
+visible = false
+texture = SubResource("After")
+
+[node name="Obstacle" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Obstacle"]
+shape = SubResource("Footprint")

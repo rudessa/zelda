@@ -1,0 +1,37 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/planets/b612/art/objects.png" id="art"]
+[ext_resource type="Script" path="res://scripts/planets/b612/care_action.gd" id="script"]
+
+[sub_resource type="AtlasTexture" id="Dormant"]
+atlas = ExtResource("art")
+region = Rect2(108, 0, 36, 34)
+
+[sub_resource type="CircleShape2D" id="Reach"]
+radius = 16.0
+
+[sub_resource type="CircleShape2D" id="Footprint"]
+radius = 11.0
+
+[node name="DormantVolcano" type="Area2D"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("script")
+action = 3
+prompt = "E  Прочистить потухший вулкан"
+
+[node name="Reach" type="CollisionShape2D" parent="."]
+shape = SubResource("Reach")
+
+[node name="Volcano" type="Sprite2D" parent="."]
+position = Vector2(0, -9)
+texture = SubResource("Dormant")
+
+[node name="Obstacle" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Obstacle"]
+position = Vector2(0, -6)
+shape = SubResource("Footprint")

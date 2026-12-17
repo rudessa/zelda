@@ -1,0 +1,85 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/planets/b612/care_action.gd" id="task"]
+[ext_resource type="Texture2D" path="res://assets/planets/b612/art/garden.png" id="art"]
+
+[sub_resource type="AtlasTexture" id="Dry"]
+atlas = ExtResource("art")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="Bloom"]
+atlas = ExtResource("art")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="RectangleShape2D" id="Reach"]
+size = Vector2(102, 14)
+
+[sub_resource type="RectangleShape2D" id="BedFootprint"]
+size = Vector2(100, 12)
+
+[node name="GardenRow" type="Area2D"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("task")
+action = 2
+prompt = "E  Полить цветочный ряд"
+
+[node name="Reach" type="CollisionShape2D" parent="."]
+shape = SubResource("Reach")
+
+[node name="Obstacle" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Obstacle"]
+shape = SubResource("BedFootprint")
+
+[node name="Before" type="Node2D" parent="."]
+
+[node name="Bed1" type="Sprite2D" parent="Before"]
+position = Vector2(-40, -2)
+texture = SubResource("Dry")
+
+[node name="Bed2" type="Sprite2D" parent="Before"]
+position = Vector2(-20, -2)
+texture = SubResource("Dry")
+flip_h = true
+
+[node name="Bed3" type="Sprite2D" parent="Before"]
+position = Vector2(0, -2)
+texture = SubResource("Dry")
+
+[node name="Bed4" type="Sprite2D" parent="Before"]
+position = Vector2(20, -2)
+texture = SubResource("Dry")
+flip_h = true
+
+[node name="Bed5" type="Sprite2D" parent="Before"]
+position = Vector2(40, -2)
+texture = SubResource("Dry")
+
+[node name="After" type="Node2D" parent="."]
+visible = false
+
+[node name="Bed1" type="Sprite2D" parent="After"]
+position = Vector2(-40, -2)
+texture = SubResource("Bloom")
+
+[node name="Bed2" type="Sprite2D" parent="After"]
+position = Vector2(-20, -2)
+texture = SubResource("Bloom")
+flip_h = true
+
+[node name="Bed3" type="Sprite2D" parent="After"]
+position = Vector2(0, -2)
+texture = SubResource("Bloom")
+
+[node name="Bed4" type="Sprite2D" parent="After"]
+position = Vector2(20, -2)
+texture = SubResource("Bloom")
+flip_h = true
+
+[node name="Bed5" type="Sprite2D" parent="After"]
+position = Vector2(40, -2)
+texture = SubResource("Bloom")

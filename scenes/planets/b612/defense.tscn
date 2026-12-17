@@ -1,0 +1,105 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="AudioStream" path="res://assets/planets/b612/audio/sword_swipe.wav" id="swipe"]
+[ext_resource type="AudioStream" path="res://assets/planets/b612/audio/sword_hit.wav" id="hit"]
+
+[ext_resource type="Script" path="res://scripts/planets/b612/defense.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/planets/b612/ghost.tscn" id="ghost"]
+
+[sub_resource type="Animation" id="Dusk"]
+resource_name = "dusk"
+length = 1.65
+tracks/0/type = "value"
+tracks/0/path = NodePath("NightTint:color")
+tracks/0/keys = {"times": PackedFloat32Array(0, 1.65), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Color(1, 1, 1, 1), Color(0.57, 0.52, 0.72, 1)]}
+
+[sub_resource type="Animation" id="Dawn"]
+resource_name = "dawn"
+length = 1.2
+tracks/0/type = "value"
+tracks/0/path = NodePath("NightTint:color")
+tracks/0/keys = {"times": PackedFloat32Array(0, 1.2), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Color(0.57, 0.52, 0.72, 1), Color(1, 1, 1, 1)]}
+
+[sub_resource type="AnimationLibrary" id="LightAnimations"]
+_data = {&"dusk": SubResource("Dusk"), &"dawn": SubResource("Dawn")}
+
+[node name="RoseDefense" type="Node2D"]
+script = ExtResource("script")
+swing_range = 42.0
+swing_cone = 0.25
+sword_damage = 2
+cover_range = 40.0
+warning_text = "Тени летят к розе. [3] Взять меч, пробел — удар."
+next_wave_text = "Из темноты идёт вторая волна."
+retry_text = "Защита сорвана. Приготовься к новой волне."
+rose_lost_text = "Роза стала пеплом. E у розы — повторить защиту."
+missing_sword_text = "Выбери меч [3], чтобы отбиваться от духов."
+missing_cloche_text = "Выбери колбу [2], чтобы накрыть розу."
+approach_rose_text = "Подойди к розе, чтобы накрыть её."
+
+[node name="NightTint" type="CanvasModulate" parent="."]
+
+[node name="Lighting" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("LightAnimations")}
+
+[node name="Waves" type="Node2D" parent="."]
+z_index = 1
+
+[node name="First" type="Node2D" parent="Waves"]
+
+[node name="WestGhost" parent="Waves/First" instance=ExtResource("ghost")]
+position = Vector2(265, 198)
+speed = 22.0
+
+[node name="NorthGhost" parent="Waves/First" instance=ExtResource("ghost")]
+position = Vector2(388, 52)
+speed = 23.0
+
+[node name="EastGhost" parent="Waves/First" instance=ExtResource("ghost")]
+position = Vector2(510, 207)
+speed = 23.0
+
+[node name="Second" type="Node2D" parent="Waves"]
+
+[node name="SouthGhost" parent="Waves/Second" instance=ExtResource("ghost")]
+position = Vector2(344, 303)
+speed = 25.0
+
+[node name="WestGhost" parent="Waves/Second" instance=ExtResource("ghost")]
+position = Vector2(229, 161)
+speed = 25.0
+
+[node name="NortheastGhost" parent="Waves/Second" instance=ExtResource("ghost")]
+position = Vector2(490, 73)
+speed = 26.0
+
+
+[node name="Respawn" type="Marker2D" parent="."]
+position = Vector2(356, 208)
+
+[node name="LaunchDelay" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="Shelter" type="Timer" parent="."]
+wait_time = 10.0
+one_shot = true
+
+[node name="SwingCooldown" type="Timer" parent="."]
+wait_time = 0.34
+one_shot = true
+
+[node name="ShelterCooldown" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[node name="SwordSwipe" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("swipe")
+volume_db = -10.0
+
+[node name="SwordHit" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("hit")
+volume_db = -8.0
+
+[connection signal="timeout" from="LaunchDelay" to="." method="_on_launch_delay_timeout"]
+[connection signal="timeout" from="Shelter" to="." method="_on_shelter_timeout"]

@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/effects/reward_playback.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/effects/rewards/sprites.png" id="art"]
+[ext_resource type="AudioStream" path="res://assets/effects/rewards/squeaky_duck.wav" id="sound"]
+
+[sub_resource type="AtlasTexture" id="Duck"]
+atlas = ExtResource("art")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="Animation" id="Bounce"]
+resource_name = "squeak"
+length = 1.15
+tracks/0/type = "value"
+tracks/0/path = NodePath("Duck:position")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.2, 0.39, 0.56, 0.7, 0.86, 1.1), "transitions": PackedFloat32Array(0.6, 1.7, 0.7, 1.5, 0.7, 1.3, 1), "update": 0, "values": [Vector2(0, 2), Vector2(14, -18), Vector2(8, -1), Vector2(13, -11), Vector2(8, -2), Vector2(10, -6), Vector2(6, -3)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Duck:rotation")
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.2, 0.56, 0.86, 1.1), "transitions": PackedFloat32Array(1, 1, 1, 1, 1), "update": 0, "values": [0.0, -0.22, 0.2, -0.12, 0.0]}
+
+[sub_resource type="AnimationLibrary" id="Animations"]
+_data = {&"squeak": SubResource("Bounce")}
+
+[node name="SqueakyDuck" type="Node2D"]
+z_index = 2
+script = ExtResource("script")
+animation_name = &"squeak"
+
+[node name="Duck" type="Node2D" parent="."]
+position = Vector2(6, -3)
+
+[node name="Button" type="TextureButton" parent="Duck"]
+offset_left = -8.0
+offset_top = -8.0
+offset_right = 8.0
+offset_bottom = 8.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+texture_normal = SubResource("Duck")
+tooltip_text = "Нажать на уточку"
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("sound")
+volume_db = -8.0
+
+[node name="Animation" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("Animations")}
+
+[connection signal="pressed" from="Duck/Button" to="." method="_request_replay"]

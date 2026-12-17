@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/interactables/sprites.png" id="sheet"]
+[ext_resource type="Script" path="res://scripts/interactables/portal.gd" id="script"]
+
+[sub_resource type="AtlasTexture" id="Start"]
+atlas = ExtResource("sheet")
+region = Rect2(144, 0, 24, 24)
+
+[sub_resource type="CircleShape2D" id="Reach"]
+radius = 9.0
+
+[node name="Portal" type="Area2D"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("script")
+prompt = "E  Активировать маяк"
+
+[node name="Reach" type="CollisionShape2D" parent="."]
+shape = SubResource("Reach")
+
+[node name="Beacon" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+texture = SubResource("Start")

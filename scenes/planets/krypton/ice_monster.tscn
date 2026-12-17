@@ -1,0 +1,61 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/planets/krypton/ice_monster.gd" id="script"]
+[ext_resource type="Texture2D" path="res://assets/planets/krypton/art/actors_and_items.png" id="art"]
+[ext_resource type="Script" path="res://scripts/components/hit_points.gd" id="hp"]
+[ext_resource type="PackedScene" path="res://scenes/ui/health_meter.tscn" id="meter"]
+
+[sub_resource type="AtlasTexture" id="A0"]
+atlas = ExtResource("art")
+region = Rect2(0, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="A1"]
+atlas = ExtResource("art")
+region = Rect2(24, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="A2"]
+atlas = ExtResource("art")
+region = Rect2(48, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="A3"]
+atlas = ExtResource("art")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{"frames": [{"duration": 1.0, "texture": SubResource("A0")}], "loop": true, "name": &"idle", "speed": 6.0}, {"frames": [{"duration": 1.0, "texture": SubResource("A0")}, {"duration": 1.0, "texture": SubResource("A1")}, {"duration": 1.0, "texture": SubResource("A0")}, {"duration": 1.0, "texture": SubResource("A2")}], "loop": true, "name": &"walk", "speed": 8.0}, {"frames": [{"duration": 1.0, "texture": SubResource("A3")}, {"duration": 1.0, "texture": SubResource("A3")}], "loop": false, "name": &"melt", "speed": 6.0}]
+
+[sub_resource type="CircleShape2D" id="Footprint"]
+radius = 5.0
+
+[node name="IceMonster" type="CharacterBody2D"]
+motion_mode = 1
+collision_layer = 16
+collision_mask = 1
+script = ExtResource("script")
+speed = 29.0
+notice_range = 82.0
+attack_range = 13.0
+attack_damage = 1
+
+[node name="Art" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -8)
+sprite_frames = SubResource("Frames")
+animation = &"idle"
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("Footprint")
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("hp")
+maximum = 3
+
+[node name="HealthMeter" parent="." instance=ExtResource("meter")]
+offset_top = -27.0
+offset_bottom = -23.0
+
+[node name="AttackInterval" type="Timer" parent="."]
+wait_time = 0.9
+one_shot = true
+
+[connection signal="changed" from="Health" to="HealthMeter" method="show_health"]
+[connection signal="animation_finished" from="Art" to="." method="_on_art_animation_finished"]

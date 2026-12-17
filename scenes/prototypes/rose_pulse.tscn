@@ -1,0 +1,35 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/prototypes/b612/rose_pulse.png" id="art"]
+
+[sub_resource type="Animation" id="Reset"]
+length = 0.01
+tracks/0/type = "value"
+tracks/0/path = NodePath("Ring:scale")
+tracks/0/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Vector2(0.35, 0.35)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Ring:modulate")
+tracks/1/keys = {"times": PackedFloat32Array(0), "transitions": PackedFloat32Array(1), "update": 0, "values": [Color(1, 1, 1, 0)]}
+
+[sub_resource type="Animation" id="Pulse"]
+resource_name = "pulse"
+length = 0.27
+tracks/0/type = "value"
+tracks/0/path = NodePath("Ring:scale")
+tracks/0/keys = {"times": PackedFloat32Array(0, 0.25), "transitions": PackedFloat32Array(1, 1), "update": 0, "values": [Vector2(0.35, 0.35), Vector2(1, 1)]}
+tracks/1/type = "value"
+tracks/1/path = NodePath("Ring:modulate")
+tracks/1/keys = {"times": PackedFloat32Array(0, 0.13, 0.25), "transitions": PackedFloat32Array(1, 1, 1), "update": 0, "values": [Color(1, 1, 1, 0.9), Color(1, 1, 1, 0.8), Color(1, 1, 1, 0)]}
+
+[sub_resource type="AnimationLibrary" id="Effects"]
+_data = {&"RESET": SubResource("Reset"), &"pulse": SubResource("Pulse")}
+
+[node name="RosePulse" type="Node2D"]
+
+[node name="Ring" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 0)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("art")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {&"": SubResource("Effects")}

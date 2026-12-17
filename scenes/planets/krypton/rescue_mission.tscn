@@ -1,0 +1,23 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/planets/krypton/rescue_mission.gd" id="script"]
+[ext_resource type="AudioStream" path="res://assets/planets/krypton/audio/monster_attack.wav" id="hurt"]
+
+[node name="Mission" type="Node"]
+script = ExtResource("script")
+monster_goal = 14
+defeat_text = "Криптон обморозил Принца. Попробуем ещё раз."
+
+[node name="HurtCooldown" type="Timer" parent="."]
+wait_time = 0.78
+one_shot = true
+
+[node name="Restart" type="Timer" parent="."]
+wait_time = 1.4
+one_shot = true
+
+[node name="HurtSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("hurt")
+volume_db = -4.0
+
+[connection signal="timeout" from="Restart" to="." method="_on_restart_timeout"]

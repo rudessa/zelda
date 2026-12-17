@@ -1,0 +1,31 @@
+[gd_resource type="Theme" load_steps=4 format=3 uid="uid://crl362ma85w1d"]
+
+[ext_resource type="FontFile" uid="uid://ccm51ju6am247" path="res://assets/ui/fonts/PressStart2P-Regular.ttf" id="font"]
+
+[sub_resource type="StyleBoxFlat" id="Button"]
+content_margin_left = 5.0
+content_margin_top = 3.0
+content_margin_right = 5.0
+content_margin_bottom = 3.0
+bg_color = Color(0.13, 0.095, 0.19, 0.92)
+border_width_bottom = 1
+border_color = Color(0.94, 0.7, 0.49, 1)
+
+[sub_resource type="StyleBoxFlat" id="Badge"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+bg_color = Color(0.13, 0.095, 0.19, 0.88)
+border_width_bottom = 1
+border_color = Color(0.94, 0.7, 0.49, 1)
+
+[resource]
+default_font = ExtResource("font")
+default_font_size = 8
+Button/colors/font_color = Color(1, 0.92, 0.8, 1)
+Button/font_sizes/font_size = 8
+Button/fonts/font = ExtResource("font")
+Button/styles/normal = SubResource("Button")
+Label/colors/font_color = Color(1, 0.92, 0.8, 1)
+Label/styles/normal = SubResource("Badge")

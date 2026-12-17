@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/planets/b612/care_action.gd" id="task"]
+
+[node name="LakeShore" type="Area2D"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("task")
+action = 0
+prompt = "E  Набрать воду"
+
+[node name="Reach" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-40, -48, 56, -48, 56, -32, 72, -32, 72, 16, 56, 16, 56, 32, 40, 32, 40, 48, -40, 48, -40, 32, -72, 32, -72, -32, -40, -32)

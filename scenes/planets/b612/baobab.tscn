@@ -1,0 +1,46 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/planets/b612/art/garden.png" id="art"]
+[ext_resource type="Script" path="res://scripts/planets/b612/care_action.gd" id="script"]
+
+[sub_resource type="AtlasTexture" id="Sprout"]
+atlas = ExtResource("art")
+region = Rect2(72, 0, 24, 24)
+
+[sub_resource type="AtlasTexture" id="Pulled"]
+atlas = ExtResource("art")
+region = Rect2(96, 0, 24, 24)
+
+[sub_resource type="CircleShape2D" id="Reach"]
+radius = 10.0
+
+[sub_resource type="CircleShape2D" id="Footprint"]
+radius = 4.0
+
+[node name="Baobab" type="Area2D"]
+collision_layer = 8
+collision_mask = 0
+monitoring = false
+script = ExtResource("script")
+action = 4
+prompt = "E  Выкорчевать баобаб"
+
+[node name="Reach" type="CollisionShape2D" parent="."]
+shape = SubResource("Reach")
+
+[node name="Before" type="Sprite2D" parent="."]
+position = Vector2(0, -7)
+texture = SubResource("Sprout")
+
+[node name="After" type="Sprite2D" parent="."]
+position = Vector2(0, -7)
+visible = false
+texture = SubResource("Pulled")
+
+[node name="Obstacle" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape2D" parent="Obstacle"]
+position = Vector2(0, -1)
+shape = SubResource("Footprint")

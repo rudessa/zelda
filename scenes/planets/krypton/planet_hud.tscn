@@ -1,0 +1,119 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/planets/krypton/planet_hud.gd" id="script"]
+[ext_resource type="Theme" path="res://assets/ui/theme.tres" id="theme"]
+[ext_resource type="Texture2D" path="res://assets/planets/krypton/art/actors_and_items.png" id="art"]
+
+[sub_resource type="AtlasTexture" id="FireIcon"]
+atlas = ExtResource("art")
+region = Rect2(192, 0, 24, 24)
+
+[sub_resource type="StyleBoxFlat" id="Panel"]
+bg_color = Color(0.13, 0.13, 0.24, 0.98)
+border_color = Color(0.54, 0.75, 0.84, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_width_left = 1
+border_width_right = 1
+content_margin_left = 12.0
+content_margin_right = 12.0
+content_margin_top = 10.0
+content_margin_bottom = 10.0
+
+[node name="PlanetHUD" type="CanvasLayer"]
+layer = 2
+script = ExtResource("script")
+count_format = "ЛЕДЯНЫЕ ТВАРИ  %d/%d"
+cage_ready_text = "ОТКРОЙ КЛЕТКУ"
+rescued_text = "БЕЛАЯ ЛИСА СПАСЕНА"
+
+[node name="MissionStatus" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 184.0
+offset_bottom = 26.0
+theme = ExtResource("theme")
+mouse_filter = 2
+
+[node name="FireHint" type="Label" parent="."]
+unique_name_in_owner = true
+offset_left = 8.0
+offset_top = 27.0
+offset_right = 210.0
+offset_bottom = 45.0
+theme = ExtResource("theme")
+mouse_filter = 2
+
+text = "[4] Взять огненные шары"
+
+[node name="OpenTools" type="Button" parent="."]
+offset_left = 326.0
+offset_top = 8.0
+offset_right = 472.0
+offset_bottom = 27.0
+theme = ExtResource("theme")
+text = "ИНСТРУМЕНТЫ [TAB]"
+focus_mode = 0
+
+[node name="FireSlot" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+offset_left = 8.0
+offset_top = 237.0
+offset_right = 107.0
+offset_bottom = 260.0
+theme = ExtResource("theme")
+text = "[4] ОГОНЬ"
+mouse_filter = 2
+
+[node name="Icon" type="TextureRect" parent="FireSlot"]
+offset_left = 85.0
+offset_top = 1.0
+offset_right = 104.0
+offset_bottom = 20.0
+texture = SubResource("FireIcon")
+expand_mode = 1
+stretch_mode = 5
+mouse_filter = 2
+
+[node name="ToolMenu" type="CenterContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme = ExtResource("theme")
+
+[node name="Panel" type="PanelContainer" parent="ToolMenu"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("Panel")
+
+[node name="Stack" type="VBoxContainer" parent="ToolMenu/Panel"]
+layout_mode = 2
+theme_override_constants/separation = 7
+
+[node name="Title" type="Label" parent="ToolMenu/Panel/Stack"]
+layout_mode = 2
+text = "ИНСТРУМЕНТЫ"
+horizontal_alignment = 1
+
+[node name="Fireball" type="Button" parent="ToolMenu/Panel/Stack"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "[4] Огненные шары"
+toggle_mode = true
+icon = SubResource("FireIcon")
+
+[node name="Help" type="Label" parent="ToolMenu/Panel/Stack"]
+layout_mode = 2
+horizontal_alignment = 1
+text = "ПРОБЕЛ — бросить вперёд"
+
+[node name="Close" type="Button" parent="ToolMenu/Panel/Stack"]
+layout_mode = 2
+text = "Вернуться"
+
+[connection signal="pressed" from="OpenTools" to="." method="_toggle_tools"]
+[connection signal="pressed" from="ToolMenu/Panel/Stack/Fireball" to="." method="_equip"]
+[connection signal="pressed" from="ToolMenu/Panel/Stack/Close" to="." method="_toggle_tools"]

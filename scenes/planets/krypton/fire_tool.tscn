@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/planets/krypton/fire_tool.gd" id="script"]
+[ext_resource type="PackedScene" path="res://scenes/planets/krypton/fire_orb.tscn" id="orb"]
+[ext_resource type="AudioStream" path="res://assets/planets/krypton/audio/fire_throw.wav" id="throw"]
+[ext_resource type="AudioStream" path="res://assets/planets/krypton/audio/fire_impact.wav" id="hit"]
+
+[node name="FireTool" type="Node"]
+script = ExtResource("script")
+fireball_scene = ExtResource("orb")
+
+[node name="Interval" type="Timer" parent="."]
+wait_time = 0.32
+one_shot = true
+
+[node name="ThrowSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("throw")
+volume_db = -5.0
+
+[node name="ImpactSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("hit")
+volume_db = -4.0
